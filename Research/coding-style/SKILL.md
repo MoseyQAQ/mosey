@@ -13,7 +13,7 @@ Follow the user's current explicit requirements first, then relevant project cod
 
 ## Core Philosophy
 
-- Prefer clarity and compactness over generality.
+- Prefer clarity and compactness over generality. Minimize the files, duplicated information, and dependencies the user must understand and maintain. Split files when doing so provides a concrete readability, reuse, or execution benefit.
 - Treat most scripts as local research artifacts with known inputs.
 - Avoid excessive validation, defensive branching, framework-like abstractions, and reusable-package ceremony unless the user asks for a package.
 - When the user gives concrete local paths, output names, imports, or API contracts, preserve that simple contract. Do not replace it with `Path(__file__).resolve()` plumbing, compatibility import fallbacks, cwd-independent wrappers, or guessed alternate APIs unless the user asks for that engineering layer.
@@ -42,7 +42,8 @@ If a choice is unclear, ask the user instead of guessing. If the choice is made 
 - Do not use CSV by default. Use it only if the user explicitly asks or the downstream tool requires it.
 - Prefer clear data output over only printing results.
 - Save plots only when the task naturally asks for a figure or when a quick visual check is useful.
-- Include enough metadata in text headers or `.npz` keys to make units, selected frames, and major assumptions recoverable.
+- Keep units, selected-frame provenance, and major assumptions in existing output headers or supported metadata fields. Generation and collection scripts should read that metadata directly instead of emitting a separate record for every case.
+- Derive metadata such as frame indices from existing identifiers only when the correspondence is explicit, stable, and verified. If filtering or reordering breaks that correspondence, preserve the mapping in the data or a shared manifest. Verify structure-label pairing when joining sources.
 
 ## Script Structure
 
