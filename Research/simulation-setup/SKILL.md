@@ -1,6 +1,6 @@
 ---
 name: simulation-setup
-description: "Prepare or modify LAMMPS and VASP calculation inputs, or select familiar starting structures for Mosey's simulations. Prefer relevant existing project or nearby calculation files; when context is absent, start from the bundled reference inputs and structures. Use for simulation setup, not routine trajectory analysis or plotting."
+description: "Prepare or modify simulation inputs (LAMMPS, VASP, ABACUS) and force-field training configurations (DeePMD), or select starting structures for Mosey's simulations. Prefer relevant project files. Use the bundled references when local examples are unavailable. Exclude routine trajectory analysis and plotting."
 ---
 
 # Simulation Setup
@@ -19,6 +19,7 @@ When local context covers only part of the task, retain it and use the library f
 
 ## Adapt the Input
 
+- When writing simulation inputs or training configurations, omit optional settings that match the defaults, even when copying a template. Keep required fields, nondefault values, and settings the user explicitly requests. If unsure, verify the default for the software version and calculation mode before omitting a setting.
 - Preserve the selected input's sections, variable names, parameter placement, loop and restart workflow, filenames, and output conventions. Limit changes to user requirements, adaptation to the current system, and confirmed correctness issues. Explain the specific physical or technical reason for changes to the execution flow.
 - Keep additions tied to a concrete calculation need. Preserve a reference input's single-file organization by default. Add shared inputs, helper scripts, bookkeeping files, statistical outputs, extra equilibration stages, or analysis steps only when the user requests them or the calculation requires them. Perform verification during the work and keep delivered inputs direct, readable, and easy to edit by hand.
 - Reuse applicable numerical settings as a baseline. The VASP inputs are historical calculations that Mosey considers broadly useful starting points; they are preferred fallbacks, not mandatory settings or evidence of convergence for every system.
